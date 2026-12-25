@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DEBUG ONLY. Overrides the main config to also allow cleartext to the
+     Android emulator's alias for the host machine (10.0.2.2), so a debug build
+     can be pointed at an API running on the developer's laptop by passing
+     API_BASE_URL=http://10.0.2.2:8080 as a dart-define.
+
+     Release builds keep src/main's config, where cleartext is permitted only to
+     localhost for just_audio's media proxy. Nothing here reaches production:
+     this file exists solely in the debug source set. -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">127.0.0.1</domain>
+        <domain includeSubdomains="true">localhost</domain>
+        <!-- The emulator's route to the host. Meaningless on a real device. -->
+        <domain includeSubdomains="true">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

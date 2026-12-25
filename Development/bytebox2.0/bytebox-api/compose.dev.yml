@@ -1,0 +1,31 @@
+# Local dev dependencies only: make dev-stack
+# Ports are offset (5436 / 6383) to avoid colliding with other local projects
+# (nilgiri 5434/6381, etc.).
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: bytebox
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: bytebox
+    ports: ["5436:5432"]
+    volumes: [pg_dev:/var/lib/postgresql/data]
+
+  valkey:
+    image: valkey/valkey:9
+    ports: ["6383:6379"]
+
+  # Local S3-compatible storage so upload/dedup code runs against the same API
+  # we'll use for Cloudflare R2 in prod. Console on :9011, S3 API on :9010.
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: bytebox
+      MINIO_ROOT_PASSWORD: bytebox-dev-secret
+    ports: ["9010:9000", "9011:9001"]
+    volumes: [minio_dev:/data]
+
+volumes:
+  pg_dev:
+  minio_dev:

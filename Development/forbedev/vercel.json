@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/sellvio", "destination": "https://sellvio.forbedev.com", "permanent": false },
+    { "source": "/sellvio/:path*", "destination": "https://sellvio.forbedev.com/:path*", "permanent": false },
+    { "source": "/service/sellvio", "destination": "https://sellvio.forbedev.com", "permanent": false }
+  ]
+}

@@ -1,0 +1,23 @@
+Copyright (c) 2026 Netsphere Technologies Private Limited. All rights reserved.
+
+This software and its source code are proprietary and confidential.
+
+Access to this repository is granted to named collaborators for the sole purpose
+of developing and maintaining the ByteBox product. No other licence is granted.
+
+You may not, without prior written permission from Netsphere Technologies
+Private Limited:
+
+  1. Copy, reproduce or redistribute this software or any part of it, in source
+     or compiled form, to any third party.
+  2. Publish, disclose or make this source code publicly available.
+  3. Use this software or any part of it to build a competing or derivative
+     product.
+  4. Remove or alter this notice.
+
+Third-party dependencies retain their own licences. See the dependency manifests
+(go.mod, pubspec.yaml, package.json) for the full set.
+
+Netsphere Technologies Private Limited
+CIN U62099MP2024PTC072918
+Jabalpur, Madhya Pradesh 482003, India

@@ -1,0 +1,75 @@
+default_platform(:ios)
+
+APP_ID = "app.bytebox.byteboxapp"
+APP_NAME = "ByteBox - Cloud Storage"
+TEAM_ID = "PNQWDPQ48M"
+
+def asc_key
+  app_store_connect_api_key(
+    key_id: "PA2QJC6K96",
+    issuer_id: "b76889b0-eb63-4631-8c3a-b900c2f89e8d",
+    key_filepath: File.expand_path("~/Downloads/AuthKey_PA2QJC6K96.p8"),
+    duration: 1200,
+    in_house: false
+  )
+end
+
+platform :ios do
+  # 1) Register the bundle id + create the App Store Connect app record.
+  lane :create_app do
+    asc_key # sets the global App Store Connect API token for produce
+    produce(
+      username: "netsphere.official@gmail.com",
+      app_identifier: APP_ID,
+      app_name: APP_NAME,
+      language: "English",
+      app_version: "1.0.0",
+      sku: "byteboxapp-ios-2026",
+      team_id: TEAM_ID,
+      company_name: "Netsphere",
+      platforms: ["ios"]
+    )
+  end
+
+  # 2) Distribution cert + App Store provisioning profile (via the API key).
+  lane :signing do
+    key = asc_key
+    cert(api_key: key, development: false, output_path: "fastlane/certs")
+    sigh(
+      api_key: key,
+      app_identifier: APP_ID,
+      platform: "ios",
+      output_path: "fastlane/profiles"
+    )
+  end
+
+  # 3) Wire manual signing into the Xcode project + build the signed IPA.
+  lane :build do
+    update_code_signing_settings(
+      use_automatic_signing: false,
+      path: "Runner.xcodeproj",
+      team_id: TEAM_ID,
+      code_sign_identity: "Apple Distribution",
+      profile_name: "app.bytebox.byteboxapp AppStore",
+      bundle_identifier: APP_ID,
+      targets: ["Runner"]
+    )
+    sh("cd ../.. && LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 flutter build ipa --release " \
+       "--dart-define=API_BASE_URL=https://api.byteboxapp.com " \
+       "--export-options-plist=ios/ExportOptions.plist")
+  end
+
+  # 4) Upload the built IPA to TestFlight (run once the app record exists in ASC).
+  lane :upload do
+    upload_to_testflight(
+      api_key: asc_key,
+      ipa: "../build/ios/ipa/bytebox_app.ipa",
+      skip_waiting_for_build_processing: true
+    )
+  end
+
+  lane :ship do
+    build
+    upload
+  end
+end

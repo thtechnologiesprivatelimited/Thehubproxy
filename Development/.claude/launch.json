@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "sellvio",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["-C", "sellvio", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "bytebox-webapp",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "bytebox/webapp", "run", "dev"],
+      "port": 5175
+    },
+    {
+      "name": "bytebox-admin",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "bytebox-admin", "run", "dev"],
+      "port": 5174
+    },
+    {
+      "name": "zapnova",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "zapnova-games", "run", "dev", "--", "--port", "3010"],
+      "port": 3010
+    }
+  ]
+}

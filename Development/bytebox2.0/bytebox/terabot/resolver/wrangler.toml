@@ -1,0 +1,11 @@
+name = "bytebox-terabox-resolver"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Secrets (set with `wrangler secret put <NAME>`, never commit them):
+#   NDUS_POOL        newline/comma-separated ndus cookies from free TeraBox accounts
+#   RESOLVER_SECRET  shared token; the ByteBox worker sends it as X-Resolver-Token
+#
+# Deploy:  wrangler deploy
+# Tail:    wrangler tail

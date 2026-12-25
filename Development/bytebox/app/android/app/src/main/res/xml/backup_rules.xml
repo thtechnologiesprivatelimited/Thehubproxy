@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 11 and below (android:fullBackupContent).
+
+  Two SharedPreferences files must never travel to a new install, because both
+  describe THIS device and are meaningless — or actively harmful — anywhere else.
+
+  1. FlutterSecureStorage.xml holds values encrypted with a key held in this
+     device's keystore. The keystore is never backed up, so a restored copy is
+     ciphertext nothing can decrypt: the app comes back holding a session it
+     cannot read.
+
+  2. android.permission.POST_NOTIFICATIONS.xml is permission_handler's
+     "was denied before" breadcrumb (PermissionUtils writes a pref file named
+     after the permission). Restoring it makes a FRESH install believe the user
+     already denied notifications on a device they may never have denied it on
+     — which routes them to the useless system-settings path instead of the one
+     real permission dialog they still have. Reach is the ceiling on every
+     re-engagement rail here, so that is an expensive lie to inherit.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="FlutterSecureStorage.xml"/>
+    <exclude domain="sharedpref" path="android.permission.POST_NOTIFICATIONS.xml"/>
+</full-backup-content>

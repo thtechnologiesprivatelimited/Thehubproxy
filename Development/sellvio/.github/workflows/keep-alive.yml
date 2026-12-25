@@ -1,0 +1,28 @@
+name: Keep API awake
+
+on:
+  schedule:
+    # GitHub heavily throttles scheduled workflows: a "*/10" interval actually
+    # fires every 30-60 min, which is longer than Render's 15 min sleep. Listing
+    # separate schedules gets more of them through, but this is best-effort —
+    # the reliable options are an external pinger or a paid Render instance.
+    - cron: "0,12,24,36,48 * * * *"
+    - cron: "6,18,30,42,54 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping keep-alive through the app domain
+        run: |
+          # -m 75 allows for a Render cold start; retry once so a transient
+          # network blip doesn't mark the run failed.
+          curl -sS -m 75 --retry 1 --retry-delay 5 \
+            https://sellvio.forbedev.com/api/keep-alive
+      - name: Ping Render directly (fallback path)
+        if: always()
+        run: |
+          curl -sS -m 75 --retry 1 --retry-delay 5 \
+            https://sellvio-1.onrender.com/health

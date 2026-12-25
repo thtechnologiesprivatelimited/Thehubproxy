@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+vendor/
+
+# Build output
+build/
+dist/
+out/
+.next/
+.turbo/
+.nuxt/
+.output/
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/bin/cache/
+
+# Android / Gradle
+.gradle/
+*.apk
+*.aab
+*.ipa
+
+# iOS
+Pods/
+DerivedData/
+*.xcworkspace/xcuserdata/
+
+# Go
+go/pkg/mod/
+
+# Caches / misc
+.cache/
+*.log
+*.dSYM/
+*.so
+.DS_Store

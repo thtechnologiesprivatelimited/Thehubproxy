@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.bytebox.bytebox_app",
+      "sha256_cert_fingerprints": [
+        "26:7B:78:9E:F0:EF:49:08:56:ED:25:27:3D:2F:32:F9:10:12:7C:6B:7B:F1:1E:05:EC:4C:1A:3D:56:81:D2:93"
+      ]
+    }
+  }
+]

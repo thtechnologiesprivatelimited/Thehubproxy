@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* ByteBox Web. Same light, one-blue-accent system as the Android app and the
+   marketing site: white cards on a cool grey canvas, a single accent, dark text.
+   Token names mirror admin/src/index.css so the three front-ends stay in step. */
+@theme {
+  --color-bg: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0f3f8;
+  --color-surface-3: #e9edf4;
+  --color-border: #e5e9f0;
+  --color-border-strong: #d3dae4;
+  --color-text: #1a1d21;
+  --color-text-muted: #6b7280;
+  --color-text-faint: #9aa1ac;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-soft: #e8f0fe;
+  --color-warning: #d9870c;
+  --color-warning-soft: #fdf3e3;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fdeaea;
+  --color-success: #16a34a;
+  --color-success-soft: #e7f6ec;
+
+  /* File-kind accents, matching the app's category colours. */
+  --color-kind-image: #7c3aed;
+  --color-kind-video: #e11d48;
+  --color-kind-audio: #0891b2;
+  --color-kind-doc: #2563eb;
+  --color-kind-archive: #d9870c;
+  --color-kind-app: #16a34a;
+  --color-kind-other: #6b7280;
+
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+/* Numbers that change (sizes, counts, progress) get tabular figures so rows do
+   not jitter as they update. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+}
+
+/* A quieter scrollbar for the long file lists. */
+@media (pointer: fine) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+}
+
+@keyframes bb-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.skeleton {
+  background: var(--color-surface-2);
+  animation: bb-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes bb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: bb-spin 0.7s linear infinite;
+}
+
+@keyframes bb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: bb-rise 0.18s ease-out;
+}

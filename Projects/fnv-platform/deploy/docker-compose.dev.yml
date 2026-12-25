@@ -1,0 +1,45 @@
+name: fnv-dev
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: fnv
+      POSTGRES_PASSWORD: fnv
+      POSTGRES_DB: fnv
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data/pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fnv"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  postgres-init-test-db:
+    image: postgres:16-alpine
+    depends_on:
+      postgres:
+        condition: service_healthy
+    entrypoint: >
+      psql postgres://fnv:fnv@postgres:5432/fnv -c
+      "SELECT 'CREATE DATABASE fnv_test' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'fnv_test')\gexec"
+    restart: "no"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: fnv
+      MINIO_ROOT_PASSWORD: fnv-secret
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - ./data/minio:/data

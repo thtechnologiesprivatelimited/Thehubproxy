@@ -1,0 +1,23 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.byteboxapp.com",
+      "sha256_cert_fingerprints": [
+        "42:25:43:0E:75:5A:DA:4B:D5:7B:09:83:9A:E4:D9:DA:36:10:33:98:65:2D:75:7F:08:9A:11:C0:E0:FF:22:38",
+        "49:66:07:62:55:80:61:22:C5:EC:6D:73:10:0D:A6:33:64:FC:EF:75:6A:2F:2F:34:8A:DA:23:A6:A5:D6:9B:EE"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.bytebox.bytebox_app",
+      "sha256_cert_fingerprints": [
+        "26:7B:78:9E:F0:EF:49:08:56:ED:25:27:3D:2F:32:F9:10:12:7C:6B:7B:F1:1E:05:EC:4C:1A:3D:56:81:D2:93"
+      ]
+    }
+  }
+]

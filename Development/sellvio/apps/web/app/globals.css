@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors - Sellvio brand (matched to demo) */
+  --color-primary: #4f46e5;
+  --color-primary-foreground: #fafafa;
+  --color-secondary: #f1f5f9;
+  --color-secondary-foreground: #0f172a;
+  --color-accent: #4f46e5;
+  --color-accent-foreground: #fafafa;
+  --color-accent-bg: #eef2ff;
+  --color-accent-border: #c7d2fe;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #fafafa;
+  --color-muted: #f8fafc;
+  --color-muted-foreground: #6b7280;
+  --color-background: #f9fafb;
+  --color-foreground: #111827;
+  --color-card: #fefefe;
+  --color-card-foreground: #111827;
+  --color-border: #f0f0f0;
+  --color-border2: #e5e7eb;
+  --color-input: #e5e7eb;
+  --color-ring: #4f46e5;
+
+  /* Semantic colors */
+  --color-green: #059669;
+  --color-green-bg: #ecfdf5;
+  --color-red: #dc2626;
+  --color-red-bg: #fef2f2;
+  --color-red-border: #fecaca;
+  --color-yellow: #d97706;
+  --color-yellow-bg: #fffbeb;
+  --color-yellow-border: #fde68a;
+  --color-orange: #ea580c;
+
+  /* Text hierarchy */
+  --color-text: #111827;
+  --color-text2: #374151;
+  --color-text3: #6b7280;
+  --color-text4: #9ca3af;
+
+  /* Channel colors */
+  --color-shopify: #96bf48;
+  --color-amazon: #ff9900;
+  --color-flipkart: #2874f0;
+  --color-meesho: #e91e63;
+  --color-ondc: #1a73e8;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Font */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "GeistMono", ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  ::selection {
+    background-color: var(--color-accent-bg);
+    color: var(--color-accent);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Sync pulse animation */
+@keyframes sync-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.animate-sync-pulse {
+  animation: sync-pulse 2s infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Marketing Landing Page
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Page loader ─── */
+
+@keyframes loader-bounce {
+  0%   { opacity: 0; transform: scale(0.3) translateY(20px); }
+  50%  { opacity: 1; transform: scale(1.08) translateY(-3px); }
+  70%  { transform: scale(0.96) translateY(1px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes loader-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes loader-bar {
+  0%   { width: 0; }
+  40%  { width: 55%; }
+  75%  { width: 80%; }
+  100% { width: 100%; }
+}
+
+@keyframes loader-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-10px) rotate(3deg); }
+}
+
+@keyframes loader-pulse-ring {
+  0%   { transform: scale(1); opacity: 0.3; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* ─── Hero text rotation ─── */
+
+@keyframes hero-text-slide {
+  0%, 16%   { transform: translateY(0); }
+  20%, 36%  { transform: translateY(-25%); }
+  40%, 56%  { transform: translateY(-50%); }
+  60%, 76%  { transform: translateY(-75%); }
+  80%, 100% { transform: translateY(0); }
+}
+
+.animate-hero-text {
+  animation: hero-text-slide 10s ease-in-out infinite;
+}
+
+/* ─── Hero entrance (synced with loader fade at 2.8s) ─── */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-animate > *:nth-child(1) { animation: fade-up 0.6s ease-out 3.2s both; }
+.hero-animate > *:nth-child(2) { animation: fade-up 0.6s ease-out 3.35s both; }
+.hero-animate > *:nth-child(3) { animation: fade-up 0.6s ease-out 3.5s both; }
+.hero-animate > *:nth-child(4) { animation: fade-up 0.6s ease-out 3.65s both; }
+.hero-animate > *:nth-child(5) { animation: fade-up 0.6s ease-out 3.8s both; }
+.hero-animate > *:nth-child(6) { animation: fade-up 0.6s ease-out 3.95s both; }
+
+/* ─── Scroll-triggered stagger ─── */
+
+.stagger-hidden > * {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.stagger-visible > * {
+  animation: fade-up 0.5s ease-out both;
+}
+
+.stagger-visible > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-visible > *:nth-child(2) { animation-delay: 70ms; }
+.stagger-visible > *:nth-child(3) { animation-delay: 140ms; }
+.stagger-visible > *:nth-child(4) { animation-delay: 210ms; }
+.stagger-visible > *:nth-child(5) { animation-delay: 280ms; }
+.stagger-visible > *:nth-child(6) { animation-delay: 350ms; }
+
+/* ─── Scroll indicator ─── */
+
+@keyframes float-down {
+  0%, 100% { transform: translateY(-40%); opacity: 0.6; }
+  50%      { transform: translateY(40%); opacity: 1; }
+}
+
+.animate-float-down {
+  animation: float-down 2s ease infinite;
+}
+
+/* ─── Skewed button (Vanta-style) ─── */
+
+.btn-skew {
+  transform: skewX(-15deg);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-skew:hover {
+  transform: skewX(-15deg) translateY(-1px);
+}
+
+.btn-skew > * {
+  display: inline-block;
+  transform: skewX(15deg);
+}
+
+/* Side-border-only CTA (Vanta signature) */
+.btn-side-border {
+  transform: skewX(-15deg);
+  border-left: 2px solid;
+  border-right: 2px solid;
+  border-top: none;
+  border-bottom: none;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.btn-side-border:hover {
+  transform: skewX(-15deg) translateY(-1px);
+}
+
+.btn-side-border > * {
+  display: inline-block;
+  transform: skewX(15deg);
+}
+
+/* ─── Gradient text ─── */
+
+.text-gradient {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Bright gradient for dark surfaces */
+.text-gradient-bright {
+  background: linear-gradient(135deg, #a5b4fc 0%, #c4b5fd 45%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Marketing typography ─── */
+
+.marketing-light h1,
+.marketing-dark h1 {
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.marketing-light h2,
+.marketing-dark h2 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+/* Dark mode disabled — light mode only for dashboard */

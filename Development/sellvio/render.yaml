@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: sellvio-api
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: pnpm install --frozen-lockfile && pnpm --filter @repo/db build && pnpm --filter @repo/shared build && pnpm --filter api build
+    startCommand: pnpm --filter api start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "8787"
+      - key: DATABASE_URL
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        sync: false
+      - key: BETTER_AUTH_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      # NOTE: this service is not blueprint-managed, so Render ignores the
+      # envVars declared here. Verified 2026-08-24. Set flags in the dashboard.
+      # Packing videos past their claim window are deleted from the seller's
+      # own storage. Reverse shipments are spared, so nothing tied to a return
+      # is ever removed.
+      - key: CAPTURE_RETENTION_ENABLED
+        value: "true"

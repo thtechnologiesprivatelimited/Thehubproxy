@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All real traffic stays HTTPS-only (platform default). Cleartext is permitted
+     ONLY to localhost, where just_audio runs its header-injecting proxy for
+     authenticated media playback (voice messages). -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">127.0.0.1</domain>
+        <domain includeSubdomains="true">localhost</domain>
+    </domain-config>
+</network-security-config>

@@ -1,0 +1,72 @@
+# /srv/bytebox/ on netsphere-prod (co-tenant with Shubhly behind the shared
+# /srv/edge Caddy). Own DB + Valkey + compose project — fully isolated.
+# Blobs/HLS live in Cloudflare R2 (S3-compatible), not on this box.
+name: bytebox
+
+services:
+  api:
+    image: ghcr.io/netsphereofficial-jpg/bytebox-api:latest
+    container_name: bytebox-api
+    env_file: .env
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+      valkey: { condition: service_started }
+    networks: [default, edge]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+  worker:
+    image: ghcr.io/netsphereofficial-jpg/bytebox-api:latest
+    container_name: bytebox-worker
+    command: ["/app/worker"]
+    env_file: .env
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+      valkey: { condition: service_started }
+    # ffmpeg transcodes run here — give it room and cap concurrency in code.
+    mem_limit: 1536m
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: bytebox-postgres
+    environment:
+      POSTGRES_USER: bytebox
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: bytebox
+    command: >
+      postgres -c shared_buffers=256MB -c work_mem=16MB -c max_connections=60
+               -c effective_cache_size=768MB
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    shm_size: 128m
+    restart: unless-stopped
+    mem_limit: 1024m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bytebox -d bytebox"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  valkey:
+    image: valkey/valkey:9
+    container_name: bytebox-valkey
+    # noeviction: asynq transcode queues must never be evicted under pressure.
+    command: valkey-server --maxmemory 256mb --maxmemory-policy noeviction --appendonly yes
+    volumes:
+      - valkey_data:/data
+    restart: unless-stopped
+    mem_limit: 320m
+
+networks:
+  edge:
+    external: true # created by the /srv/edge Caddy stack
+
+volumes:
+  pg_data:
+  valkey_data:

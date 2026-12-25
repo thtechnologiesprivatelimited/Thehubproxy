@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* ByteBox design tokens — light, TeraBox-familiar, one blue accent. */
+@theme {
+  --color-bg: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0f3f8;
+  --color-border: #e5e9f0;
+  --color-text: #1a1d21;
+  --color-text-muted: #6b7280;
+  --color-text-faint: #9aa1ac;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-soft: #e8f0fe;
+  --color-warning: #d9870c;
+  --color-success: #16a34a;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Stack the hero and showcase split-layouts on narrow screens. */
+@media (max-width: 720px) {
+  .hero,
+  .showcase {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+  }
+  .hero > div:last-child,
+  .showcase > div {
+    justify-items: center;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #cdd4df;
+  border-radius: 8px;
+  border: 2px solid var(--color-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b4bdcb;
+}

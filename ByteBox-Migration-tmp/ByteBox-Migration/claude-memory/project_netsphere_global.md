@@ -1,0 +1,42 @@
+---
+name: netsphere-global-flagship-marketing-site-deployed-on-netsphere-prod
+description: "netsphereglobal.com marketing site. **LIVE (2026-06-18) = NEW greenfield Astro 6 'Studio OS' site at ~/Development/netsphere-site, deployed /srv/netsphere-site (container netsphere-site :3007), Caddy flipped to it.** The prior Next.js 16 'netsphere-global' redesign is now the hot ROLLBACK (container netsphere-web :3005). Both on netsphere-prod 91.99.100.173."
+metadata: 
+  node_type: memory
+  type: project
+  originSessionId: 35d2acd0-9291-4d1f-b74e-bd0ab438bbc9
+---
+
+Flagship marketing site for **Netsphere Technologies Pvt Ltd** (brand: Netsphere Global). Repo `netsphereofficial-jpg/netsphere-global` — pnpm + turbo monorepo, but **only `apps/web` exists/builds** (Next.js 16.2.4 + React 19, `output: 'standalone'`). `apps/chatbot` + `apps/cms` are future phases → **no Postgres/Redis/Gemini needed yet**; the contact/newsletter/demo-stream API routes degrade gracefully when keys are unset.
+
+**Deploy target (chosen 2026-06-17):** `netsphere-prod` `91.99.100.173` (see [[server_hetzner_netsphere]]), NOT the repo's documented box. The repo's `docs/INFRA.md` names old Coolify box **`178.156.255.1`** (legacy `netsphere-website` tenant, live since 2025-10-01) — **I have NO SSH access to 178.156.255.1** (default keys rejected). User decided to migrate to netsphere-prod and flip Cloudflare DNS instead of decommissioning the old box manually.
+
+**On the box:**
+- `/srv/netsphere/` — full repo rsynced from local (no GHCR image, unlike Shubhly).
+- Container `netsphere-web` (image `netsphere-web:latest`) on **`127.0.0.1:3005`** → 3000 internal. `restart: unless-stopped`, healthcheck on `/`.
+- Caddy site `/etc/caddy/sites/netsphere.caddy` (imported via `import /etc/caddy/sites/*.caddy` in main Caddyfile). **`tls internal`** (issuer `local`) — apex serves app, `www`→apex 301. Mirrors the charamshukh.* pattern; chosen because LE HTTP-01 can't issue until DNS already points here.
+- **Cloudflare SSL/TLS mode for netsphereglobal.com MUST be "Full"** (not Flexible, not Full-strict) for the self-signed origin cert to be accepted.
+
+**Gotcha — these deploy files are NOT in git.** The repo shipped with no Dockerfile/compose. I authored `Dockerfile` (pnpm monorepo → Next standalone), `.dockerignore`, `docker-compose.yml`, `.env`, `deploy/netsphere.caddy` and only rsynced them to `/srv/netsphere`. **Redeploy = re-rsync source + `cd /srv/netsphere && docker compose build && docker compose up -d`** (no CI/webhook). Consider committing these to the repo to make it reproducible.
+
+**Build-baked env:** only `NEXT_PUBLIC_SITE_URL=https://netsphereglobal.com` is read in `src` (metadataBase/sitemap/robots) — set as a compose build arg. Contact form needs `RESEND_API_KEY`/`SLACK_WEBHOOK_URL` (unset), demo-stream needs `GOOGLE_GENERATIVE_AI_API_KEY` (unset) — all optional, fail silently.
+
+**DNS cutover (DONE 2026-06-17):** Cloudflare A records `netsphereglobal.com` + `www` now point to `91.99.100.173` (proxied). Live + verified through Cloudflare (HTTP 200, valid edge TLS, `via: 1.1 Caddy`). Copywriting bar applies to any site copy edits ([[feedback_copywriting]]).
+
+## REDESIGN — Infosys-taste enterprise (LIVE 2026-06-18)
+User disliked the original boutique-agency dark design and asked for an Infosys.com-style enterprise look (original Netsphere content, NOT copied Infosys assets). Full spec: `docs/REDESIGN_SPEC.md`. Built via multi-agent workflow.
+- **New design system:** light-first; enterprise blue `#0B5FFF` + navy `#0A1A2F` + teal `#13B6C9`; Manrope (display) + Inter (body); flat squared surfaces; `.surface-dark` scope for navy footer/stats/mega-menu. three.js/WebGL hero + command-palette + bento all removed (dropped deps `three`, `@react-three/*`, `cmdk`).
+- **Homepage sections:** two-tier sticky header + Radix mega-menu (Services/Products/Work/Company) + mobile drawer + search overlay → hero carousel (3 slides, SVG flow-field motif, no photos) → trust strip → services grid (AI card keeps live `AIDemoStream`) → industries grid → products spotlight → work showcase → navy stats band → insights (gated, `published:false`) → CTA → navy mega-footer. New data files: `industries.ts`, `stats.ts`, `insights.ts`, `hero.ts`, `navigation.ts`. New pages: `/services`, `/products`, `/about`, `/privacy`, `/terms`. Swept all 22 user-facing em-dashes from `services.ts`/`products.ts`/`portfolio.ts` per the copy bar.
+- **STATE:** redesign is **committed + merged to `main`** (merge `3d2c3ce`, feat `6cd23d1`) and pushed; `main` now matches live. The **deploy files are now IN the repo** (`Dockerfile`, `.dockerignore`, `docker-compose.yml`, `deploy/netsphere.caddy`) so redeploy-from-main is reproducible. `.env` is still server-only (gitignored) — never committed.
+- **Hero video (2026-06-18):** self-hosted royalty-free loop at `apps/web/public/hero/hero-loop.mp4` (+ `hero-poster.jpg`), Mixkit ID 31510 "3d lines and luminous points" — dark navy plexus network, Mixkit License (free commercial, no attribution). Wired into `HeroCarousel` as muted autoplay loop behind a navy gradient overlay (left-heavy for text legibility); holds on poster under reduced motion. User can swap brand footage at same path.
+- **Entity corrections (2026-06-18):** logo wordmark now capital-N "Netsphere"; removed wrong "Bhopal", set Jabalpur MP; founded 2024; CIN/registered office in footer + JSON-LD. See [[reference-netsphere-entity]].
+- **Deploy used:** `rsync -az --delete` from `~/Development/netsphere-global/` to `/srv/netsphere/` with `--exclude` for the deploy files (Dockerfile/compose/.env/.dockerignore/deploy/ live only on server, preserved across `--delete`), then `docker compose build && docker compose up -d`. **Rollback:** previous image tagged `netsphere-web:prev` on the box (`docker tag netsphere-web:prev netsphere-web:latest && docker compose up -d`) — currently points at the redesign-without-video build.
+- Local preview: `.claude/launch.json` config `netsphere` runs `pnpm exec next dev --turbopack --port 4318` from `apps/web`. Node 26 local (engine warns 22.x; Docker uses node:22 so prod fine).
+
+## V2 — "Studio OS" greenfield Astro rebuild (LIVE 2026-06-18, supersedes the Next.js site)
+User rejected BOTH prior looks (boutique-dark, Infosys-enterprise) and asked for an "ultra-amazing, best-tech" rebuild. Researched Dribbble/Awwwards + best 2026 stack (plan at `~/Development/netsphere-v2-PLAN.md`), picked **Direction 1 "Studio OS"** (luminous bright-dark live-product command surface) + **greenfield Astro 6**.
+- **Repo:** `~/Development/netsphere-site` (single Astro 6 app, NOT a monorepo; NOT yet a git repo / not on GitHub — needs init+push for durability). Astro 6 + Tailwind v4 (`@theme` OKLCH-ish tokens) + React 19 islands + @astrojs/node standalone + sitemap. Motion: GSAP+ScrollTrigger+SplitText+Lenis (global ~54KB gz) + **lazy R3F/three WebGL hero** (`HeroScene.tsx`, isolated dynamic chunk ~239KB gz, capability+reduced-motion gated, CSS aurora+canvas fallback). Fonts: Inter + JetBrains Mono variable, latin subset. Pin `packageManager: pnpm@10.33.0` (Docker corepack else pulls pnpm 11 whose min-release-age policy fails `--frozen-lockfile`).
+- **Content:** carried real data into `src/content/_data/*` + `src/data/*`. Portfolio now **25 projects** (removed `rasbhari`+`famtubex` as adult/adjacent; added Shubhly[pinned]/Nilgiri FnV CRM/ByteBox/VOLKO/TrustDesk). Pinned flagships: Unfyltered, Zyno, StepzSync, Shubhly. Hero eyebrow chip "Studio OS / v1" was removed → "Engineering partner". 3 API endpoints (contact/newsletter/demo-stream canned) as Astro server routes.
+- **Deploy (port-split + Caddy-flip, NOT in-place):** rsync repo → `/srv/netsphere-site`; compose project renamed `name: netsphere-site`, image/container `netsphere-site`, bound **127.0.0.1:3007**. `docker compose up -d --build`. Host Caddy `/etc/caddy/sites/netsphere.caddy` flipped from :3005 → **:3007** with `@static /_astro/*` (was `/_next/static/*`); old Next caddy backed up to `*.next-rollback.<ts>`. **GOTCHA: both compose files originally shared `name: netsphere` → an up in one dir hijacks the other's container; always set distinct `name:`.**
+- **ROLLBACK to the Next.js site:** it still runs hot as `netsphere-web` on :3005 (`/srv/netsphere`). To revert: `cp /etc/caddy/sites/netsphere.caddy.next-rollback.<ts> /etc/caddy/sites/netsphere.caddy && systemctl reload caddy`.
+- Local preview: `.claude/launch.json` config `netsphere-site` → `pnpm exec astro dev --port 4330`.

@@ -1,0 +1,338 @@
+@import "tailwindcss";
+
+:root {
+  /* Neutrals */
+  --vanta-950: #121220;
+  --vanta-900: #1e1d2e;
+  --vanta-800: #2e2d42;
+  --vanta-700: #454360;
+  --vanta-500: #6b6b80;
+  --vanta-400: #8a8a9e;
+  --vanta-300: #adadbe;
+  --vanta-200: #d8d8e0;
+  --vanta-100: #ededf2;
+  --vanta-50: #f7f7fa;
+
+  /* Sky Blue (primary) */
+  --sky-50: #f0f7ff;
+  --sky-100: #e0efff;
+  --sky-200: #baddff;
+  --sky-300: #7cc2ff;
+  --sky-400: #36a3ff;
+  --sky-500: #0c84f0;
+  --sky-600: #0068cd;
+
+  /* Mint (secondary) */
+  --mint-50: #edfdf5;
+  --mint-100: #d3fae6;
+  --mint-200: #aaf3d1;
+  --mint-300: #6ee7b3;
+  --mint-400: #34d399;
+
+  /* Coral (accent) */
+  --coral-50: #fff5f4;
+  --coral-100: #ffe0dd;
+  --coral-300: #ffa59e;
+  --coral-500: #f97066;
+
+  /* Surfaces */
+  --surface-primary: #fcfcfd;
+  --surface-elevated: #ffffff;
+  --surface-soft: #f0f4fa;
+}
+
+@theme inline {
+  --font-display: var(--font-sansita);
+  --font-body: var(--font-inter);
+
+  /* Neutral scale */
+  --color-vanta-950: var(--vanta-950);
+  --color-vanta-900: var(--vanta-900);
+  --color-vanta-800: var(--vanta-800);
+  --color-vanta-700: var(--vanta-700);
+  --color-vanta-500: var(--vanta-500);
+  --color-vanta-400: var(--vanta-400);
+  --color-vanta-300: var(--vanta-300);
+  --color-vanta-200: var(--vanta-200);
+  --color-vanta-100: var(--vanta-100);
+  --color-vanta-50: var(--vanta-50);
+
+  /* Sky scale */
+  --color-sky-50: var(--sky-50);
+  --color-sky-100: var(--sky-100);
+  --color-sky-200: var(--sky-200);
+  --color-sky-300: var(--sky-300);
+  --color-sky-400: var(--sky-400);
+  --color-sky-500: var(--sky-500);
+  --color-sky-600: var(--sky-600);
+
+  /* Mint scale */
+  --color-mint-50: var(--mint-50);
+  --color-mint-100: var(--mint-100);
+  --color-mint-200: var(--mint-200);
+  --color-mint-300: var(--mint-300);
+  --color-mint-400: var(--mint-400);
+
+  /* Coral scale */
+  --color-coral-50: var(--coral-50);
+  --color-coral-100: var(--coral-100);
+  --color-coral-300: var(--coral-300);
+  --color-coral-500: var(--coral-500);
+
+  /* Surface */
+  --color-surface-primary: var(--surface-primary);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-soft: var(--surface-soft);
+
+  /* Radius */
+  --radius-card: 1.25rem;
+  --radius-button: 0.75rem;
+  --radius-pill: 9999px;
+
+  /* Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body {
+  background: var(--sky-50);
+  color: var(--vanta-700);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), Georgia, serif;
+  color: var(--vanta-950);
+}
+
+/* Fullpage scroll — disable native scrolling (homepage only) */
+html.fullpage-scroll,
+html.fullpage-scroll body {
+  overflow: hidden;
+  height: 100vh;
+  margin: 0;
+}
+
+/* Selection */
+::selection {
+  background: var(--sky-200);
+  color: var(--vanta-950);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vanta-50);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vanta-200);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vanta-300);
+}
+
+/* Hero sky background */
+.hero-sky {
+  background: linear-gradient(180deg, #b8deff 0%, #d4ebff 30%, #e8f4ff 60%, var(--vanta-50) 100%);
+}
+
+/* Cloud shapes */
+.cloud {
+  background: white;
+  border-radius: 50%;
+  filter: blur(1px);
+  opacity: 0.85;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+
+.cloud-1 {
+  width: 300px;
+  height: 80px;
+  border-radius: 40px;
+}
+.cloud-1::before {
+  width: 120px;
+  height: 120px;
+  top: -60px;
+  left: 40px;
+}
+.cloud-1::after {
+  width: 160px;
+  height: 100px;
+  top: -40px;
+  right: 40px;
+}
+
+.cloud-2 {
+  width: 200px;
+  height: 60px;
+  border-radius: 30px;
+}
+.cloud-2::before {
+  width: 80px;
+  height: 80px;
+  top: -40px;
+  left: 30px;
+}
+.cloud-2::after {
+  width: 110px;
+  height: 70px;
+  top: -30px;
+  right: 25px;
+}
+
+.cloud-3 {
+  width: 250px;
+  height: 65px;
+  border-radius: 35px;
+}
+.cloud-3::before {
+  width: 100px;
+  height: 100px;
+  top: -50px;
+  left: 35px;
+}
+.cloud-3::after {
+  width: 130px;
+  height: 85px;
+  top: -35px;
+  right: 30px;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes drift {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(40px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes drift-reverse {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-30px); }
+  100% { transform: translateX(0); }
+}
+
+.animate-float {
+  animation: float 4.5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6.3s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float 3.15s ease-in-out infinite;
+}
+
+.animate-drift {
+  animation: drift 22.5s ease-in-out infinite;
+}
+
+.animate-drift-reverse {
+  animation: drift-reverse 27s ease-in-out infinite;
+}
+
+/* Mobile cloud sizes */
+@media (max-width: 768px) {
+  .cloud-1 {
+    width: 160px;
+    height: 45px;
+  }
+  .cloud-1::before {
+    width: 65px;
+    height: 65px;
+    top: -32px;
+    left: 20px;
+  }
+  .cloud-1::after {
+    width: 85px;
+    height: 55px;
+    top: -22px;
+    right: 15px;
+  }
+  .cloud-2 {
+    width: 110px;
+    height: 35px;
+  }
+  .cloud-2::before {
+    width: 45px;
+    height: 45px;
+    top: -22px;
+    left: 12px;
+  }
+  .cloud-2::after {
+    width: 60px;
+    height: 40px;
+    top: -17px;
+    right: 10px;
+  }
+  .cloud-3 {
+    width: 130px;
+    height: 38px;
+  }
+  .cloud-3::before {
+    width: 55px;
+    height: 55px;
+    top: -27px;
+    left: 15px;
+  }
+  .cloud-3::after {
+    width: 70px;
+    height: 48px;
+    top: -20px;
+    right: 12px;
+  }
+  .animate-drift {
+    animation: drift-mobile 22.5s ease-in-out infinite;
+  }
+  .animate-drift-reverse {
+    animation: drift-reverse-mobile 27s ease-in-out infinite;
+  }
+}
+
+@keyframes drift-mobile {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(20px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes drift-reverse-mobile {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-15px); }
+  100% { transform: translateX(0); }
+}
+
+/* Star twinkle */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+.animate-twinkle {
+  animation: twinkle ease-in-out infinite;
+}

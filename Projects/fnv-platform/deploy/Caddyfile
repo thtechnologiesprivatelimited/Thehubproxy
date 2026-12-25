@@ -1,0 +1,14 @@
+# TLS termination + reverse proxy (FR-NFR-15: all traffic TLS, HTTP redirects).
+# Replace the placeholder domain per deployment; Caddy provisions certificates automatically.
+
+{$PLATFORM_DOMAIN:fnv.example.com} {
+	encode gzip
+
+	handle /api/* {
+		reverse_proxy api:8080
+	}
+
+	handle {
+		reverse_proxy admin-web:80
+	}
+}

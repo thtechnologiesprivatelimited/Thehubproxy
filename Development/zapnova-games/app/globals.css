@@ -1,0 +1,426 @@
+@import "tailwindcss";
+
+/* ============================================================
+   NOVA ORIGIN — design tokens
+   Dark space-black chrome that frames warm key art.
+   ============================================================ */
+@theme {
+  /* Chrome / dark */
+  --color-void: #050505;
+  --color-slate: #0b0b0f;
+  --color-titanium: #181818;
+  --color-steel: #26262c;
+  --color-mist: #f5f5f5;
+  --color-ash: #9a9aa4;
+
+  /* Accents (brief) */
+  --color-electric: #27e8ff;
+  --color-cyan: #00ffd5;
+
+  /* Sampled from the game art — used sparingly for glow/gradients */
+  --color-magenta: #ff4fd8;
+  --color-violet: #8a5cff;
+  --color-ember: #c56a3e;
+  --color-mauve: #b58aa6;
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+
+  /* Radii */
+  --radius-frame: 18px;
+}
+
+@theme inline {
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+  --font-hud: var(--font-orbitron);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+:root {
+  color-scheme: dark;
+}
+
+* {
+  min-width: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-mist);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-electric) 35%, transparent);
+  color: #fff;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-electric) 40%, var(--color-titanium));
+  border-radius: 99px;
+}
+
+/* Custom cursor: hide native pointer when active (fine pointers only) */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* ============================================================
+   Lenis smooth scroll
+   ============================================================ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ============================================================
+   Utility layer
+   ============================================================ */
+@layer utilities {
+  /* Oversized cinematic display sizing */
+  .text-hero {
+    font-size: clamp(3.6rem, 16vw, 13rem);
+    line-height: 0.86;
+    letter-spacing: -0.03em;
+  }
+  .text-chapter {
+    font-size: clamp(2.9rem, 8vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: -0.025em;
+  }
+
+  /* Standfirst / deck — the step between an oversized title and body copy */
+  .text-deck {
+    font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+    line-height: 1.42;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--color-mist) 88%, transparent);
+  }
+
+  /* Consistent body copy — slightly larger + higher contrast than base */
+  .text-body {
+    font-size: 1.075rem;
+    line-height: 1.7;
+    color: color-mix(in srgb, var(--color-mist) 80%, transparent);
+  }
+
+  /* Glass surfaces */
+  .glass {
+    background: color-mix(in srgb, var(--color-slate) 55%, transparent);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid color-mix(in srgb, #fff 8%, transparent);
+  }
+  .glass-strong {
+    background: color-mix(in srgb, var(--color-void) 72%, transparent);
+    backdrop-filter: blur(26px) saturate(150%);
+    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    border: 1px solid color-mix(in srgb, #fff 10%, transparent);
+  }
+
+  /* Glow helpers */
+  .text-glow-cyan {
+    text-shadow: 0 0 24px color-mix(in srgb, var(--color-electric) 55%, transparent);
+  }
+  .glow-ring {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--color-electric) 30%, transparent),
+      0 0 40px -8px color-mix(in srgb, var(--color-electric) 50%, transparent);
+  }
+
+  /* Hero headline — solid fill so text-shadow renders (unlike clipped gradient
+     text), with a dark backing + cyan glow for legibility over bright key art */
+  .text-hero-fill {
+    color: #eaf6ff;
+    text-shadow:
+      0 2px 24px rgba(0, 0, 0, 0.55),
+      0 0 46px rgba(39, 232, 255, 0.32);
+  }
+
+  /* video-in-text: neon colony art clipped into the headline letters,
+     slowly panning, with an occasional glitch jitter */
+  .text-hero-clip {
+    /* neon art clipped into the letters — kept subtle + dimmed so it reads as a
+       textured fill, not a glare that overshadows the rest of the hero */
+    background-image:
+      linear-gradient(120deg, rgba(39, 232, 255, 0.18), rgba(255, 79, 216, 0.07) 60%, transparent),
+      url("/zapnova/assets/screenshots/build-night.webp");
+    background-size: cover;
+    background-position: 50% 45%;
+    background-blend-mode: normal, normal;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 16px rgba(0, 0, 0, 0.9)) brightness(0.8) saturate(0.85);
+    animation:
+      hero-pan 22s ease-in-out infinite alternate,
+      glitch-flicker 6s steps(1, end) infinite;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(180deg, #fff 0%, var(--color-ash) 130%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Fine hairline label look — tighter tracking on mobile so it never wraps */
+  .kicker {
+    font-family: var(--font-hud), monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.26em;
+    font-size: 0.7rem;
+  }
+  @media (min-width: 640px) {
+    .kicker {
+      letter-spacing: 0.42em;
+    }
+  }
+
+  /* Cinematic image edge masks */
+  .mask-fade-y {
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent);
+    mask-image: linear-gradient(180deg, #000 62%, transparent);
+  }
+
+  /* Film grain overlay (apply to a `position: relative` element with `.grain`) */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* ============================================================
+   Ambient keyframes (GPU-friendly: transform / opacity only)
+   ============================================================ */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+@keyframes gradient-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+@keyframes scan {
+  0% {
+    transform: translateY(-120%);
+  }
+  100% {
+    transform: translateY(120%);
+  }
+}
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-drift {
+  animation: drift 7s var(--ease-cinematic) infinite;
+}
+.animate-scan {
+  animation: scan 5s linear infinite;
+}
+.animate-spin-slow {
+  animation: spin-slow 60s linear infinite;
+}
+
+/* ============================================================
+   Game FX — glitch, scanlines, marquee
+   ============================================================ */
+
+/* occasional RGB-split flicker for the hero headline */
+@keyframes glitch-flicker {
+  0%,
+  85%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  87% {
+    transform: translate3d(-2px, 0, 0);
+    text-shadow: 2px 0 rgba(255, 79, 216, 0.9), -2px 0 rgba(39, 232, 255, 0.9);
+  }
+  89% {
+    transform: translate3d(2px, 0, 0);
+    text-shadow: -2px 0 rgba(255, 79, 216, 0.9), 2px 0 rgba(39, 232, 255, 0.9);
+  }
+  91% {
+    transform: translate3d(-1px, 0, 0);
+    text-shadow: 2px 0 rgba(255, 79, 216, 0.6), -2px 0 rgba(39, 232, 255, 0.6);
+  }
+  93% {
+    transform: translate3d(0, 0, 0);
+    text-shadow: none;
+  }
+}
+.glitch-flicker {
+  animation: glitch-flicker 5.5s steps(1, end) infinite;
+}
+
+/* GlitchText: element needs a data-text attr + solid color */
+@keyframes glitch-a {
+  0%, 100% { clip-path: inset(2% 0 90% 0); transform: translate(-2px, -1px); }
+  25% { clip-path: inset(45% 0 40% 0); transform: translate(2px, 1px); }
+  50% { clip-path: inset(80% 0 5% 0); transform: translate(-2px, 0); }
+  75% { clip-path: inset(20% 0 62% 0); transform: translate(1px, -1px); }
+}
+@keyframes glitch-b {
+  0%, 100% { clip-path: inset(78% 0 6% 0); transform: translate(2px, 1px); }
+  25% { clip-path: inset(12% 0 74% 0); transform: translate(-2px, -1px); }
+  50% { clip-path: inset(52% 0 30% 0); transform: translate(2px, 0); }
+  75% { clip-path: inset(32% 0 50% 0); transform: translate(-1px, 1px); }
+}
+.glitch {
+  position: relative;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.glitch:hover::before,
+.glitch[data-glitch="on"]::before {
+  opacity: 0.85;
+  color: var(--color-magenta);
+  animation: glitch-a 0.55s steps(2, end) infinite;
+}
+.glitch:hover::after,
+.glitch[data-glitch="on"]::after {
+  opacity: 0.85;
+  color: var(--color-electric);
+  animation: glitch-b 0.55s steps(2, end) infinite;
+}
+
+/* slow pan of the art inside the video-in-text headline */
+@keyframes hero-pan {
+  from {
+    background-position: 30% 42%;
+  }
+  to {
+    background-position: 70% 58%;
+  }
+}
+
+/* marquee ticker */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee var(--marquee-duration, 26s) linear infinite;
+}
+
+/* CRT scanline field */
+.scanlines-bg {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* ============================================================
+   Reduced motion — kill heavy motion, keep content visible
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

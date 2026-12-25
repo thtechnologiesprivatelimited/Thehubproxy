@@ -1,0 +1,5 @@
+/ByteBox-Migration-tmp/ByteBox-Migration/code/bytebox-web-src.tgz filter=lfs diff=lfs merge=lfs -text
+/Development/bytebox2.0.zip filter=lfs diff=lfs merge=lfs -text
+/Development/zapnova-games/project.zip filter=lfs diff=lfs merge=lfs -text
+/go/bin/goose filter=lfs diff=lfs merge=lfs -text
+/xylo/.venv/lib/python3.9/site-packages/scipy/.dylibs/libopenblas.0.dylib filter=lfs diff=lfs merge=lfs -text

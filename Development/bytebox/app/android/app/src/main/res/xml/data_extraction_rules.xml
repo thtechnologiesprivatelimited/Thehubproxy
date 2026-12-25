@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+ (android:dataExtractionRules). Same exclusions as backup_rules.xml
+  — see that file for why — but this format splits the two transfer paths and
+  both need the rule:
+
+    cloud-backup   — Google Drive backup, restored onto a DIFFERENT device.
+    device-transfer— direct device-to-device copy.
+
+  device-transfer is the easy one to forget. It moves the keystore-encrypted
+  FlutterSecureStorage blob to a phone whose keystore holds a different key, so
+  leaving it in produces exactly the undecryptable-session case the exclusion
+  exists to prevent.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="FlutterSecureStorage.xml"/>
+        <exclude domain="sharedpref" path="android.permission.POST_NOTIFICATIONS.xml"/>
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="FlutterSecureStorage.xml"/>
+        <exclude domain="sharedpref" path="android.permission.POST_NOTIFICATIONS.xml"/>
+    </device-transfer>
+</data-extraction-rules>

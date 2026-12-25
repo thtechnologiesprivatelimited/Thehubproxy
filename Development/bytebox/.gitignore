@@ -1,0 +1,90 @@
+# ── Secrets. Never commit these. ────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+*.mobileprovision
+key.properties
+**/fcm-sa.json
+**/*service-account*.json
+
+# ── OS / editor ─────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+*.iml
+
+# ── Go (api/) ───────────────────────────────────────────────────────────────
+bin/
+*.test
+*.out
+vendor/
+
+# ── Node (web/, admin/, terabot/) ───────────────────────────────────────────
+node_modules/
+dist/
+dist-ssr/
+.vite/
+.wrangler/
+npm-debug.log*
+yarn-error.log*
+
+# ── Flutter (app/) ──────────────────────────────────────────────────────────
+app/.dart_tool/
+app/.packages
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/build/
+app/.pub-cache/
+app/.pub/
+app/coverage/
+
+# Android
+app/android/.gradle/
+app/android/.kotlin/
+app/android/local.properties
+app/android/captures/
+app/android/app/debug/
+app/android/app/profile/
+app/android/app/release/
+app/android/key.properties
+
+# iOS
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework
+app/ios/Flutter/Flutter.podspec
+app/ios/Flutter/App.framework
+app/ios/Flutter/ephemeral/
+app/ios/Flutter/flutter_export_environment.sh
+app/ios/Flutter/Generated.xcconfig
+app/ios/Runner/GeneratedPluginRegistrant.*
+app/ios/fastlane/report.xml
+app/ios/fastlane/README.md
+app/ios/fastlane/profiles/
+app/ios/ServiceDefinitions.json
+app/ios/DerivedData/
+**/xcuserdata/
+
+# ── Build output / scratch ──────────────────────────────────────────────────
+*.log
+*.bak
+*.bak.*
+*.apk
+*.aab
+*.ipa
+tmp/
+
+# Go binaries built into the module root. `go build ./cmd/x` drops the
+# executable beside the source with no extension, which is invisible to the eye
+# and 16 MB to the repo — dump.rdb got committed the same way.
+/api/api
+/api/worker
+/api/seedstickers
+app/ios/**/xcshareddata/swiftpm/

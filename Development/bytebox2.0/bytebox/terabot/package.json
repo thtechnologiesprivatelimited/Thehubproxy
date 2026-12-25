@@ -1,0 +1,11 @@
+{
+  "name": "bytebox-terabot",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "TeraBox -> ByteBox converter bot (@terabytelinkbot). Phase 0: resolver spike.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "probe": "node src/probe.mjs"
+  }
+}

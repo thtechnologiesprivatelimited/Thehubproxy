@@ -1,0 +1,51 @@
+Set up the "ByteBox" project on this fresh Mac from a migration bundle, end-to-end, verifying as you go.
+
+The bundle is a zip at ~/Desktop/ByteBox-Migration.zip (if it's not there, check ~/Downloads or ask me for
+the path). It contains: MIGRATION.md (the authoritative setup guide — read it FIRST and follow it exactly),
+code/ (clean source tarballs), secrets/ (real private keys + config — handle carefully, never print their
+contents), claude-memory/ (71 .md knowledge-base files), and claude-plans/ (the active project plan).
+
+Do all of this, then report:
+
+1. Extract the zip to a temp dir (e.g. ~/ByteBox-Migration-tmp/). Read MIGRATION.md and use it as the source
+   of truth for every path and command. Adapt the username automatically: this machine's home is
+   /Users/$(whoami) — keep the project at ~/Development and use
+   ~/.claude/projects/-Users-$(whoami)-Development/memory/ for the Claude memory.
+
+2. Check tooling: flutter, go, sqlc, node, xcodebuild, cocoapods, librsvg (rsvg-convert), Android SDK.
+   For anything missing that's safe to install, run brew install (go, sqlc, node, cocoapods, librsvg) and
+   clearly TELL ME which ones I must install manually (Xcode from the App Store, Android Studio/SDK, the
+   Flutter SDK). Don't block the rest of setup on these.
+
+3. Restore code: extract the three tarballs from code/ into ~/Development/ (yields bytebox-api, bytebox-app,
+   bytebox-web). Then:
+     - bytebox-app:  flutter pub get   (and, only if Xcode is installed:  cd ios && LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 pod install)
+     - bytebox-api:  go mod download && sqlc generate && go build ./...
+     - bytebox-web:  npm install
+
+4. Place the secret files exactly per MIGRATION.md Section 3 (keystore + key.properties → bytebox-app/android,
+   google-services.json → bytebox-app/android/app, GoogleService-Info.plist → bytebox-app/ios/Runner,
+   fastlane/ + ExportOptions.plist → bytebox-app/ios, web .env files → bytebox-web, the AuthKey_*.p8 → ~/Downloads).
+   SSH keys: if ~/.ssh/id_ed25519 ALREADY exists, do NOT overwrite it — tell me and use the existing key;
+   otherwise copy id_ed25519/id_rsa from the bundle and chmod 600 them. The secrets/server/ files
+   (bytebox.env, fcm-sa.json) are a disaster-recovery backup only — do NOT place them locally.
+
+5. Restore Claude context: copy claude-memory/* into ~/.claude/projects/-Users-$(whoami)-Development/memory/
+   (create the dir), and copy the file in claude-plans/ into ~/.claude/plans/.
+
+6. Verify end-to-end and report PASS/FAIL for each:
+     - ssh root@91.99.100.173 'echo box-ok'           (server access)
+     - go build ./...        in bytebox-api
+     - flutter analyze       in bytebox-app
+     - curl -s https://api.byteboxapp.com/healthz     (live API)
+   Do NOT build or run anything against localhost — the app's API base defaults to http://localhost:8080 and
+   must be overridden with --dart-define=API_BASE_URL=https://api.byteboxapp.com for any real build. Just note
+   this; do NOT build the APK now unless I ask.
+
+7. Finish with: a clear checklist of what succeeded, anything that still needs me to do manually, and a
+   reminder to securely delete the extracted secrets/ folder and the zip once I confirm it all works. Then
+   read ~/.claude/projects/-Users-$(whoami)-Development/memory/project_bytebox.md and the plan in
+   ~/.claude/plans/, and tell me the current project state + the next planned task so we can continue.
+
+Rules: never print secret values to the chat; never clobber existing ~/.ssh keys; keep the project path as
+/Users/$(whoami)/Development.

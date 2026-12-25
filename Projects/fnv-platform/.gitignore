@@ -1,0 +1,30 @@
+# Go
+backend/bin/
+*.test
+*.out
+
+# Node
+node_modules/
+admin-web/dist/
+
+# Flutter
+mobile/**/.dart_tool/
+mobile/**/build/
+mobile/**/.flutter-plugins*
+mobile/**/ios/Pods/
+mobile/**/.idea/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Local data
+deploy/data/
+backend/data/

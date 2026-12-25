@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "264253695167",
+    "project_id": "famtubex-35819",
+    "storage_bucket": "famtubex-35819.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:264253695167:android:c9cc026fd3e8e2cfaf920a",
+        "android_client_info": {
+          "package_name": "app.bytebox.bytebox_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "264253695167-o1o0mime8dqr14g8su7qphtosaijuks9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1_PI3gSEp6Vm824F1Jl-WLAPPu3tYpnI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "264253695167-o1o0mime8dqr14g8su7qphtosaijuks9.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "264253695167-48p5807h02qv7e8mm01n6jqu35fduc5k.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "app.bytebox.byteboxapp"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:264253695167:android:8e6f03284beea720af920a",
+        "android_client_info": {
+          "package_name": "com.byteboxapp.com"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "264253695167-o1o0mime8dqr14g8su7qphtosaijuks9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1_PI3gSEp6Vm824F1Jl-WLAPPu3tYpnI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "264253695167-o1o0mime8dqr14g8su7qphtosaijuks9.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "264253695167-48p5807h02qv7e8mm01n6jqu35fduc5k.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "app.bytebox.byteboxapp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
